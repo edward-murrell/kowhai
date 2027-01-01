@@ -17,7 +17,7 @@ COPY --from=web /src/web/dist ./web/dist
 ARG VERSION=dev
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/kowhai ./cmd/kowhai
 
-FROM litestream/litestream:0.5.18 AS litestream
+FROM litestream/litestream:0.5.21 AS litestream
 
 FROM alpine:3.22
 RUN apk add --no-cache ca-certificates \
